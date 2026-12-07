@@ -31,7 +31,7 @@
 
 ## 下载与使用
 
-1. 在 [Releases](https://github.com/w0201a/ShutdownTimer/releases/latest) 下载单独的 EXE，或包含说明和许可证的便携 ZIP。
+1. 在 [Releases](https://github.com/w0201a/ShutdownTimer/releases/latest) 下载 `ShutdownTimer.exe`，将它重命名为 `定时关机.exe`；也可以下载便携 ZIP，解压后已是中文文件名。
 2. 双击 `定时关机.exe`，输入小时、分钟，或选择快捷时间。
 3. 点击 **开始倒计时**，确认预计关机时间。
 4. 需要取消时，点击窗口中的 **取消关机**，或右键托盘图标选择 **取消关机**。
@@ -41,7 +41,7 @@
 
 ### 先体验模拟模式
 
-在软件所在目录打开 PowerShell：
+在软件所在目录打开 PowerShell（独立 EXE 未重命名时，将命令中的文件名换成 `ShutdownTimer.exe`）：
 
 ```powershell
 .\定时关机.exe --dry-run
