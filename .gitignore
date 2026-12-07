@@ -1,0 +1,14 @@
+/dist/
+/artifacts/
+/bin/
+/obj/
+/.vs/
+*.user
+*.suo
+*.log
+*.tmp
+*.pdb
+.env
+.env.*
+!.env.example
+__pycache__/

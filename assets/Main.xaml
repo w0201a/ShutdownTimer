@@ -1,0 +1,107 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12">
+ <Border.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="{DynamicResource Surface}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="12,6"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.83"/><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="ButtonBorder" Property="BorderThickness" Value="2"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.65"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+   <Setter Property="CaretBrush" Value="{DynamicResource Accent}"/><Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="4"/><Setter Property="FontSize" Value="30"/>
+   <Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+ </Border.Resources>
+ <Grid>
+  <Grid x:Name="MainContent">
+   <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid x:Name="TitleBar" Margin="18,0,10,0" Background="Transparent">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsHitTestVisible="False">
+     <Grid Width="20" Height="20" Margin="0,0,9,0">
+      <Ellipse Stroke="{DynamicResource Accent}" StrokeThickness="2" Margin="2,3,2,1"/>
+      <Border Background="{DynamicResource Bg}" Width="8" Height="7" VerticalAlignment="Top"/>
+      <Rectangle Fill="{DynamicResource Accent}" Width="2" Height="10" VerticalAlignment="Top" RadiusX="1"/>
+     </Grid>
+     <TextBlock Text="定时关机" FontSize="14" FontWeight="SemiBold"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Button x:Name="MinimizeButton" Content="&#x2212;" Width="32" Height="30" Padding="0" Background="Transparent" BorderThickness="0" FontSize="19" ToolTip="最小化" AutomationProperties.Name="最小化"/>
+     <Button x:Name="CloseButton" Content="&#x00D7;" Width="32" Height="30" Padding="0" Background="Transparent" BorderThickness="0" FontSize="19" ToolTip="收起到系统托盘，倒计时继续" AutomationProperties.Name="收起到托盘"/>
+    </StackPanel>
+   </Grid>
+   <Grid Grid.Row="1" Margin="24,0,24,14">
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="18"/><RowDefinition Height="76"/><RowDefinition Height="40"/><RowDefinition Height="40"/><RowDefinition Height="44"/><RowDefinition Height="28"/></Grid.RowDefinitions>
+    <Grid Width="204" Height="204" VerticalAlignment="Center">
+     <Ellipse Margin="6" Stroke="{DynamicResource RingTrack}" StrokeThickness="4"/>
+     <Path x:Name="ProgressArc" Stroke="{DynamicResource Accent}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+      <TextBlock x:Name="PhaseText" Text="设置倒计时" FontSize="12" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+      <TextBlock x:Name="TimeText" Text="00:30:00" FontFamily="Segoe UI" FontSize="35" FontWeight="SemiBold" HorizontalAlignment="Center" AutomationProperties.Name="剩余时间"/>
+      <TextBlock x:Name="RingCaption" Text="留一点时间，安心收尾" FontSize="11" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+     </StackPanel>
+    </Grid>
+    <TextBlock Grid.Row="1" x:Name="SectionLabel" Text="多久之后关机" FontSize="11" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+    <Grid Grid.Row="2" x:Name="InputPanel" Margin="0,6,0,6">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12">
+      <Grid Margin="12,2"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+       <TextBox x:Name="HoursInput" Text="00" MaxLength="2" AutomationProperties.Name="小时" ToolTip="0–99 小时"/>
+       <TextBlock Grid.Column="1" Text="小时" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" FontSize="12"/>
+      </Grid>
+     </Border>
+     <Border Grid.Column="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12">
+      <Grid Margin="12,2"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+       <TextBox x:Name="MinutesInput" Text="30" MaxLength="2" AutomationProperties.Name="分钟" ToolTip="0–59 分钟"/>
+       <TextBlock Grid.Column="1" Text="分钟" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" FontSize="12"/>
+      </Grid>
+     </Border>
+    </Grid>
+    <StackPanel Grid.Row="2" x:Name="RunningPanel" VerticalAlignment="Center" Visibility="Collapsed">
+     <TextBlock x:Name="ExpectedText" Text="预计关机时间" HorizontalAlignment="Center" FontSize="19" FontWeight="SemiBold"/>
+     <TextBlock x:Name="RunningHint" Text="可以随时取消，放心继续手头的事。" HorizontalAlignment="Center" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,8,0,0"/>
+    </StackPanel>
+    <UniformGrid Grid.Row="3" x:Name="QuickPanel" Rows="1" Columns="4" Margin="-3,0,-3,6">
+     <Button Content="15 分钟" Tag="15" Margin="3,0" Padding="4" AutomationProperties.Name="快捷 15 分钟"/>
+     <Button Content="30 分钟" Tag="30" Margin="3,0" Padding="4" AutomationProperties.Name="快捷 30 分钟"/>
+     <Button Content="1 小时" Tag="60" Margin="3,0" Padding="4" AutomationProperties.Name="快捷 1 小时"/>
+     <Button Content="2 小时" Tag="120" Margin="3,0" Padding="4" AutomationProperties.Name="快捷 2 小时"/>
+    </UniformGrid>
+    <Button Grid.Row="3" x:Name="DeferButton" Content="从现在起延后 10 分钟" Visibility="Collapsed" Margin="0,0,0,6"/>
+    <TextBlock Grid.Row="4" x:Name="NoteText" Text="到点正常关机 · 不强制结束应用" Foreground="{DynamicResource Muted}" FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center"/>
+    <Button Grid.Row="5" x:Name="PrimaryButton" Content="开始倒计时" Background="{DynamicResource Accent}" Foreground="{DynamicResource AccentInk}" BorderThickness="0" FontSize="14" FontWeight="SemiBold"/>
+    <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+     <Ellipse Width="5" Height="5" Fill="{DynamicResource Accent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+     <TextBlock x:Name="FooterText" Text="跟随系统主题 · 关闭窗口后托盘运行" FontSize="10" Foreground="{DynamicResource Muted}"/>
+    </StackPanel>
+   </Grid>
+  </Grid>
+  <Grid x:Name="ConfirmationOverlay" Visibility="Collapsed" Background="#99000000" KeyboardNavigation.TabNavigation="Cycle">
+   <Border Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Margin="22" Padding="22" VerticalAlignment="Center">
+    <StackPanel>
+     <TextBlock x:Name="DialogTitle" Text="开始前，确认一下" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,14"/>
+     <TextBlock x:Name="DialogBody" FontSize="13" LineHeight="23" TextWrapping="Wrap" Foreground="{DynamicResource Ink}"/>
+     <TextBlock x:Name="DialogHint" Text="计时结束后将关闭电脑，请先保存工作。" Foreground="{DynamicResource Muted}" FontSize="11" LineHeight="18" TextWrapping="Wrap" Margin="0,12,0,20"/>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Button x:Name="DialogCancel" Content="暂不开始" Height="40"/>
+      <Button Grid.Column="2" x:Name="DialogConfirm" Content="确认并开始" Background="{DynamicResource Accent}" Foreground="{DynamicResource AccentInk}" BorderThickness="0" Height="40"/>
+     </Grid>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Border>
